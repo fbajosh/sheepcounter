@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" role="img" aria-label="Counting sheep">
+  <defs>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0b0f0c" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#soft-shadow)">
+    <path d="M74 151h38v51H74zM206 151h38v51h-38z" fill="#242a24"/>
+    <path d="M103 164h36v38h-36zM238 164h36v38h-36z" fill="#242a24"/>
+    <path d="M49 112c0-31 25-56 56-56 11 0 21 3 30 9 12-24 37-41 66-41 41 0 74 33 74 74v5c29 6 51 31 51 62 0 35-28 63-63 63H91c-47 0-85-38-85-85 0-32 17-59 43-74z" fill="#f7fff8"/>
+    <path d="M126 62c12-24 37-41 66-41 41 0 74 33 74 74v5c29 6 51 31 51 62 0 12-3 24-9 33 12-12 19-28 19-46 0-31-22-57-51-62v-5c0-41-33-74-74-74-32 0-60 21-70 50-2 1-4 2-6 4z" fill="#dff7ee"/>
+    <path d="M244 94c0-34 27-61 61-61s61 27 61 61-27 61-61 61-61-27-61-61z" fill="#f7fff8"/>
+    <path d="M274 80c0-8 6-14 14-14s14 6 14 14-6 14-14 14-14-6-14-14z" fill="#161a16"/>
+    <path d="M341 71l36-15-10 46zM263 72l-35-16 9 46z" fill="#f2a7aa"/>
+    <path d="M302 120c18 10 37 10 55 0" fill="none" stroke="#6f7c70" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

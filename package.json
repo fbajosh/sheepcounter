@@ -1,0 +1,14 @@
+{
+  "name": "sheepcounter",
+  "private": true,
+  "description": "Mobile portrait idle sheep counting game built with TypeScript and Vite",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.3"
+  }
+}

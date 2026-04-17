@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="A quiet idle sheep counting game for mobile portrait play." />
+    <meta name="theme-color" content="#101612" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sheep Counter" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta property="og:site_name" content="Sheep Counter" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sheep Counter" />
+    <meta property="og:description" content="A quiet idle sheep counting game for mobile portrait play." />
+    <meta property="og:image" content="https://appmogged.com/sheepcounter/pwa/icon.svg" />
+    <meta property="og:url" content="https://appmogged.com/sheepcounter/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sheep Counter" />
+    <meta name="twitter:description" content="A quiet idle sheep counting game for mobile portrait play." />
+    <meta name="twitter:image" content="https://appmogged.com/sheepcounter/pwa/icon.svg" />
+    <title>Sheep Counter</title>
+    <link rel="icon" type="image/svg+xml" href="./pwa/icon.svg" />
+    <link rel="apple-touch-icon" href="./pwa/icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <div class="orientation-guard" role="status" data-i18n="orientation.message">
+      Turn your phone upright and settle in.
+    </div>
+
+    <main class="game-shell" id="game-shell">
+      <header class="stats-band" aria-label="Key stats" data-i18n-aria-label="accessibility.keyStats">
+        <section class="stat-block">
+          <span class="stat-label" data-i18n="stats.available">Available</span>
+          <strong class="stat-value" id="available-sheep">0</strong>
+        </section>
+        <section class="stat-block">
+          <span class="stat-label" data-i18n="stats.next">Next</span>
+          <strong class="stat-value" id="next-sheep">1</strong>
+        </section>
+        <section class="stat-block">
+          <span class="stat-label" data-i18n="stats.rate">Per min</span>
+          <strong class="stat-value" id="rate-display">0</strong>
+        </section>
+      </header>
+
+      <section class="jump-zone" aria-label="Sheep jumping zone" data-i18n-aria-label="accessibility.jumpZone">
+        <div class="skyline" aria-hidden="true">
+          <span class="star star-one"></span>
+          <span class="star star-two"></span>
+          <span class="star star-three"></span>
+          <span class="moon-shape"></span>
+        </div>
+        <div class="sheep-track" aria-hidden="true">
+          <div class="sheep-runner" id="sheep-runner">
+            <img class="sheep-image" src="./assets/sheep.svg" alt="" />
+            <div class="sheep-number-bubble" id="sheep-number">1</div>
+          </div>
+        </div>
+        <div class="pasture-line" aria-hidden="true"></div>
+        <p class="sleep-copy" data-i18n="game.prompt">Count the number on the sheep.</p>
+        <p class="status-copy" id="status-copy" aria-live="polite" data-i18n="status.ready">Softly now.</p>
+      </section>
+
+      <section class="tab-panel" id="tab-panel">
+        <article class="tab-view active" id="keypad-view" data-tab-view="keypad">
+          <div class="entry-display" aria-live="polite">
+            <span class="entry-label" data-i18n="keypad.entry">Entry</span>
+            <strong class="entry-value" id="entry-value">...</strong>
+          </div>
+          <div class="keypad-grid" id="keypad-grid" aria-label="Custom keypad" data-i18n-aria-label="accessibility.keypad">
+            <button class="key-button" type="button" data-key-value="1">1</button>
+            <button class="key-button" type="button" data-key-value="2">2</button>
+            <button class="key-button" type="button" data-key-value="3">3</button>
+            <button class="key-button" type="button" data-key-value="4">4</button>
+            <button class="key-button" type="button" data-key-value="5">5</button>
+            <button class="key-button" type="button" data-key-value="6">6</button>
+            <button class="key-button" type="button" data-key-value="7">7</button>
+            <button class="key-button" type="button" data-key-value="8">8</button>
+            <button class="key-button" type="button" data-key-value="9">9</button>
+            <button class="key-button key-muted" type="button" data-key-action="clear" data-i18n="keypad.clear">Clear</button>
+            <button class="key-button" type="button" data-key-value="0">0</button>
+            <button class="key-button key-muted" type="button" data-key-action="backspace" data-i18n="keypad.back">Back</button>
+            <button class="key-button key-submit" type="button" data-key-action="submit" data-i18n="keypad.count">Count</button>
+          </div>
+        </article>
+
+        <article class="tab-view" id="purchases-view" data-tab-view="purchases">
+          <div class="panel-heading">
+            <div>
+              <h1 data-i18n="purchases.title">Purchases</h1>
+              <p data-i18n="purchases.subtitle">Sleepy helpers count while the sheep keeps moving.</p>
+            </div>
+            <strong id="purchase-wallet">0</strong>
+          </div>
+          <div class="purchase-list" id="purchase-list"></div>
+        </article>
+
+        <article class="tab-view" id="menu-view" data-tab-view="menu">
+          <div class="panel-heading">
+            <div>
+              <h1 data-i18n="menu.title">Menu</h1>
+              <p data-i18n="menu.subtitle">Keep the room quiet.</p>
+            </div>
+          </div>
+
+          <div class="menu-grid">
+            <label class="setting-row" for="language-select">
+              <span data-i18n="menu.language">Language</span>
+              <select id="language-select" class="select-control" aria-label="Language" data-i18n-aria-label="menu.language">
+                <option value="en-US">English</option>
+                <option value="es-ES">Espanol</option>
+                <option value="pt-BR">Portugues</option>
+              </select>
+            </label>
+            <div class="setting-row">
+              <span data-i18n="menu.lifetime">Lifetime sheep</span>
+              <strong id="lifetime-display">0</strong>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="menu.manual">Hand counted</span>
+              <strong id="manual-display">0</strong>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="menu.auto">Auto counted</span>
+              <strong id="auto-display">0</strong>
+            </div>
+            <button class="menu-button danger-button" id="reset-progress" type="button" data-i18n="menu.reset">Reset progress</button>
+            <p class="build-note" id="build-note"></p>
+          </div>
+        </article>
+      </section>
+
+      <nav class="bottom-tabs" aria-label="Game tabs" data-i18n-aria-label="accessibility.tabs">
+        <button class="tab-button active" type="button" data-tab-target="keypad">
+          <span class="tab-icon" aria-hidden="true">123</span>
+          <span data-i18n="tabs.keypad">Keypad</span>
+        </button>
+        <button class="tab-button" type="button" data-tab-target="purchases">
+          <span class="tab-icon" aria-hidden="true">$</span>
+          <span data-i18n="tabs.purchases">Purchases</span>
+        </button>
+        <button class="tab-button" type="button" data-tab-target="menu">
+          <span class="tab-icon" aria-hidden="true">...</span>
+          <span data-i18n="tabs.menu">Menu</span>
+        </button>
+      </nav>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
